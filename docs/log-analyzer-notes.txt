@@ -1,0 +1,17 @@
+LOG ANALYZER PROJECT
+
+Purpose:
+This script analyzes application logs.
+
+Features:
+1. Counts total log entries.
+2. Counts INFO messages.
+3. Counts ERROR messages.
+4. Counts WARNING messages.
+5. Displays error details.
+
+Script Location:
+scripts/log-analyzer.sh
+
+Execution Command:
+./scripts/log-analyzer.sh
