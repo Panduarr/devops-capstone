@@ -1,0 +1,137 @@
+LESSON 8 - LINUX NETWORKING
+
+Hostname: ppanduranga
+
+Network Interfaces:
+
+1. Loopback (lo)
+IPv4: 127.0.0.1
+Purpose: Internal communication.
+
+2. Ethernet (eth0)
+IPv4: 172.29.126.229
+MAC: 00:15:5d:68:90:67
+Status: UP
+MTU: 1500
+
+Default Gateway: 172.29.112.1
+Connected Network: 172.29.112.0/20
+
+Commands Practiced:
+ip addr
+ip link
+ip route
+hostname -I
+hostname
+
+
+DNS INVESTIGATION
+
+Domain Tested: google.com
+
+DNS Resolver: 10.255.255.254
+DNS Port: 53
+
+Tools Installed:
+nslookup
+dig
+
+DNS Results:
+IPv4 Record (A): Successfully resolved
+IPv6 Record (AAAA): Successfully resolved
+DNS Status: NOERROR
+
+Public DNS Server Tested:
+8.8.8.8
+
+Commands Practiced:
+nslookup google.com
+dig google.com A
+dig google.com AAAA
+dig google.com +short
+nslookup google.com 8.8.8.8
+getent hosts google.com
+
+Configuration Files:
+/etc/resolv.conf
+/etc/hosts
+
+Conclusion:
+DNS resolution is working successfully in WSL.
+
+LESSON 8 - MODULE 6: LINUX FIREWALL
+
+Firewall: UFW (Uncomplicated Firewall)
+Status: Inactive (intentionally kept inactive in WSL)
+
+Configured Rules:
+Allow 22/tcp (OpenSSH application profile)
+Allow 80/tcp (HTTP)
+Allow 443/tcp (HTTPS)
+Deny 23/tcp (Telnet)
+
+Default Policies:
+INPUT: DROP
+OUTPUT: ACCEPT
+FORWARD: DROP
+APPLICATION: SKIP
+
+Logging:
+LOGLEVEL=low
+
+Useful Commands:
+sudo ufw status verbose
+sudo ufw show added
+sudo ufw app list
+sudo ufw app info OpenSSH
+sudo ufw delete allow 22/tcp
+sudo journalctl -k | grep -i UFW
+
+Note:
+Firewall was intentionally not enabled because this
+training environment uses WSL2 networking.
+
+
+LESSON 8 - MODULE 7: NETWORK TROUBLESHOOTING
+
+Tools:
+1. ping - Tests network reachability.
+2. traceroute - Identifies network hops.
+3. curl - Tests HTTP/HTTPS connectivity.
+4. nc - Tests TCP/UDP connectivity.
+5. ss - Displays listening ports and connections.
+6. ssh - Provides secure remote access.
+7. ip route - Displays routing information.
+
+Important Commands:
+
+ping -c 4 8.8.8.8
+traceroute google.com
+curl -I https://example.com
+nc -vz example.com 443
+ss -tulpn
+ssh ppandu@localhost
+ip route
+
+Network Configuration:
+WSL IPv4: 172.29.126.229
+Default Gateway: 172.29.112.1
+Interface: eth0
+Connected Network: 172.29.112.0/20
+
+Troubleshooting Observations:
+- Internet connectivity: Successful.
+- DNS resolution: Successful.
+- HTTPS connectivity: Successful.
+- SSH local connectivity: Successful.
+- TCP port 443: Reachable.
+- TCP port 8080: Connection refused.
+- IPv6 connectivity: Not available in current WSL network.
+- Some traceroute hops do not respond.
+
+Key Concepts:
+Connection refused: No service is accepting the connection.
+Connection timed out: No response within the timeout.
+Packet loss: Packets that do not reach their destination.
+Latency: Time taken for network communication.
+Default gateway: Routes traffic to external networks.
