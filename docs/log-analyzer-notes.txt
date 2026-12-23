@@ -15,3 +15,4 @@ scripts/log-analyzer.sh
 
 Execution Command:
 ./scripts/log-analyzer.sh
+6. Supports basic application log monitoring.
